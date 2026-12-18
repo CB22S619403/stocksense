@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StockSense AI - SDKS Store</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <img src="{{ url_for('static', filename='logo.png') }}" alt="SDKS Store logo">
+    <div>
+      <h1>StockSense AI</h1>
+      <p>Smart inventory predictor for SDKS Store</p>
+    </div>
+  </header>
+
+  <!-- Owner alerts -->
+  <section class="card alertcard" id="alertCard" aria-live="polite">
+    <h2 id="alertHead">Owner alerts</h2>
+    <div id="alertList"></div>
+    <form id="fOwner" class="row2">
+      <label>Owner WhatsApp number (with country code)
+        <input id="ownPhone" inputmode="tel" placeholder="919876543210"></label>
+      <label>Owner email
+        <input id="ownMail" type="email" placeholder="owner@example.com"></label>
+    </form>
+    <a class="btn" id="sendWa" target="_blank" rel="noopener">Send alert on WhatsApp</a>
+    <button class="btn alt" id="sendMail" type="button">Send alert email now</button>
+    <p class="msg" id="m0" role="status"></p>
+  </section>
+
+  <!-- Summary -->
+  <section class="stats">
+    <div class="stat"><b id="sItems">0</b>items tracked</div>
+    <div class="stat"><b id="sReorder">0</b>need reordering</div>
+    <div class="stat"><b id="sDemand">0</b>units expected to sell in 7 days</div>
+  </section>
+
+  <!-- Forecast table -->
+  <div class="card">
+    <h2>Stock forecast</h2>
+    <p class="hint">Select an item to see its sales and forecast.</p>
+    <div class="scroll">
+      <table>
+        <thead>
+          <tr><th>Item</th><th>In stock</th><th>Sells per day</th><th>Next 7 days</th><th>Days left</th><th>Status</th></tr>
+        </thead>
+        <tbody id="rows"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2 id="chartTitle">Sales and forecast</h2>
+      <div id="chart"></div>
+      <div class="legend">
+        <span><i style="background:var(--plum)"></i>Last 7 days sold</span>
+        <span><i style="background:var(--gold)"></i>Forecast, next 7 days</span>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Reorder list</h2>
+      <ul class="reorder" id="reorder"></ul>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h2>Log today's sales</h2>
+      <form id="fSale">
+        <label>Item <select id="saleItem"></select></label>
+        <label>Units sold today <input id="saleQty" type="number" min="0" required></label>
+        <button type="submit">Save sales</button>
+      </form>
+      <p class="msg" id="m1" role="status"></p>
+    </div>
+
+    <div class="card">
+      <h2>Add a new item</h2>
+      <form id="fAdd">
+        <label>Item name <input id="newName" required maxlength="30"></label>
+        <div class="row2">
+          <label>Stock now <input id="newStock" type="number" min="0" required></label>
+          <label>Supplier days <input id="newLead" type="number" min="1" value="2" required></label>
+        </div>
+        <label>Average units sold per day <input id="newAvg" type="number" min="0" required></label>
+        <button type="submit">Add item</button>
+      </form>
+      <p class="msg" id="m2" role="status"></p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Receive stock</h2>
+    <form id="fRecv" class="row2">
+      <label>Item <select id="recvItem"></select></label>
+      <label>Units received <input id="recvQty" type="number" min="1" required></label>
+      <button type="submit">Add to stock</button>
+      <button type="button" class="alt" id="reset">Reset sample data</button>
+    </form>
+    <p class="msg" id="m3" role="status"></p>
+  </div>
+
+  <footer>Forecast = weighted average of the last 7 days plus the recent sales trend.</footer>
+</div>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
